@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FRUTIFY - Fresh Taste, Fast Life</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Poppins', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #ff1744 0%, #d50000 100%); }
+        .shadow-lg-custom { box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .cart-slide { transform: translateX(100%); transition: transform 0.3s ease; }
+        .cart-slide.active { transform: translateX(0); }
+        .quantity-btn { @apply w-10 h-10 bg-white rounded-full shadow-md flex items-center justify-center text-lg font-bold hover:bg-red-50 transition-all duration-200; }
+        .quantity-btn:active { transform: scale(0.95); }
+        .food-card { transition: all 0.3s ease; }
+        .food-card:hover { transform: translateY(-8px); box-shadow: 0 25px 50px rgba(0,0,0,0.15); }
+        .sticky-header { position: sticky; top: 0; z-index: 100; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="sticky-header gradient-bg text-white shadow-2xl">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-white bg-opacity-20 rounded-2xl flex items-center justify-center">
+                        <i class="fas fa-apple-alt text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold">FRUTIFY</h1>
+                        <p class="text-sm opacity-90">Fresh Taste, Fast Life</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="relative hidden md:block">
+                        <input type="text" placeholder="Search delicious food..." class="pl-12 pr-4 py-3 rounded-2xl bg-white bg-opacity-20 backdrop-blur-sm border border-white border-opacity-30 focus:outline-none focus:ring-2 focus:ring-white focus:ring-opacity-50 w-64">
+                        <i class="fas fa-search absolute left-5 top-1/2 transform -translate-y-1/2 text-white opacity-70"></i>
+                    </div>
+                    <div class="relative">
+                        <button onclick="toggleCart()" class="relative p-3 bg-white bg-opacity-20 backdrop-blur-sm rounded-2xl hover:bg-opacity-30 transition-all duration-200">
+                            <i class="fas fa-shopping-cart text-xl"></i>
+                            <span id="cartCount" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">0</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Discount Banner -->
+    <div class="bg-gradient-to-r from-yellow-400 to-orange-500 text-white text-center py-4 shadow-lg">
+        <div class="container mx-auto px-4">
+            <p class="text-lg font-semibold"><i class="fas fa-truck mr-2"></i>FREE DELIVERY on Orders Above 2000 PKR! 🚚</p>
+        </div>
+    </div>
+
+    <!-- Categories Navigation -->
+    <div class="container mx-auto px-4 py-6">
+        <div class="flex overflow-x-auto space-x-4 pb-4 -mx-4 px-4 scrollbar-hide" id="categoryNav">
+            <button class="category-btn active flex-shrink-0 px-6 py-3 bg-red-500 text-white rounded-2xl font-semibold shadow-lg" data-category="all">All</button>
+            <button class="category-btn flex-shrink-0 px-6 py-3 bg-white text-gray-800 rounded-2xl font-semibold shadow-lg hover:bg-red-50" data-category="burgers">Burgers</button>
+            <button class="category-btn flex-shrink-0 px-6 py-3 bg-white text-gray-800 rounded-2xl font-semibold shadow-lg hover:bg-red-50" data-category="meals">Meals</button>
+            <button class="category-btn flex-shrink-0 px-6 py-3 bg-white text-gray-800 rounded-2xl font-semibold shadow-lg hover:bg-red-50" data-category="pizza">Pizza</button>
+            <button class="category-btn flex-shrink-0 px-6 py-3 bg-white text-gray-800 rounded-2xl font-semibold shadow-lg hover:bg-red-50" data-category="fries">Fries</button>
+            <button class="category-btn flex-shrink-0 px-6 py-3 bg-white text-gray-800 rounded-2xl font-semibold shadow-lg hover:bg-red-50" data-category="desserts">Desserts</button>
+            <button class="category-btn flex-shrink-0 px-6 py-3 bg-white text-gray-800 rounded-2xl font-semibold shadow-lg hover:bg-red-50" data-category="kids">Kids</button>
+        </div>
+    </div>
+
+    <!-- Food Items Grid -->
+    <div class="container mx-auto px-4 pb-20">
+        <div id="foodGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Burgers -->
+            <div class="food-card bg-white rounded-3xl p-6 shadow-lg-custom overflow-hidden" data-category="burgers">
+                <div class="w-full h-48 bg-gradient-to-br from-orange-400 to-red-500 rounded-2xl flex items-center justify-center mb-4">
+                    <i class="fas fa-hamburger text-5xl text-white"></i>
+                </div>
+                <h3 class="font-bold text-xl mb-2">Classic Chicken Burger</h3>
+                <p class="text-gray-500 text-sm mb-4">Juicy chicken patty with fresh veggies</p>
+                <div class="flex items-center justify-between">
+                    <span class="text-2xl font-bold text-red-500">PKR 1200</span>
+                    <div class="flex items-center space-x-2">
+                        <button class="quantity-btn text-gray-500" onclick="changeQuantity(this, -1)">−</button>
+                        <span class="quantity mx-2 font-bold" data-price="1200">0</span>
+                        <button class="quantity-btn text-gray-500" onclick="changeQuantity(this, 1)">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="food-card bg-white rounded-3xl p-6 shadow-lg-custom overflow-hidden" data-category="burgers">
+                <div class="w-full h-48 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-2xl flex items-center justify-center mb-4">
+                    <i class="fas fa-cheese text-5xl text-white"></i>
+                </div>
+                <h3 class="font-bold text-xl mb-2">Beef Cheese Burger</h3>
+                <p class="text-gray-500 text-sm mb-4">Double cheese with premium beef</p>
+                <div class="flex items-center justify-between">
+                    <span class="text-2xl font-bold text-red-500">PKR 1300</span>
+                    <div class="flex items-center space-x-2">
+                        <button class="quantity-btn text-gray-500" onclick="changeQuantity(this, -1)">−</button>
+                        <span class="quantity mx-2 font-bold" data-price="1300">0</span>
+                        <button class="quantity-btn text-gray-500" onclick="changeQuantity(this, 1)">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="food-card bg-white rounded-3xl p-6 shadow-lg-custom overflow-hidden" data-category="burgers">
+                <div class="w-full h-48 bg-gradient-to-br from-red-400 to-orange-500 rounded-2xl flex items-center justify-center mb-4">
+                    <i class="fas fa-fire text-5xl text-white"></i>
+                </div>
+                <h3 class="font-bold text-xl mb-2">Crispy Zinger Burger</h3>
+                <p class="text-gray-500 text-sm mb-4">Spicy crispy chicken perfection</p>
+                <div class="flex items-center justify-between">
+                    <span class="text-2xl font-bold text-red-500">PKR 1350</span>
+                    <div class="flex items-center space-x-2">
+                        <button class="quantity-btn text-gray-500" onclick="changeQuantity(this, -1)">−</button>
+                        <span class="quantity mx-2 font-bold" data-price="1350">0</span>
+                        <button class="quantity-btn text-gray-500" onclick="changeQuantity(this, 1)">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Meals -->
+            <div class="food-card bg-white rounded-3xl p-6 shadow-lg-custom overflow-hidden" data-category="meals">
+                <div class="w-full h-48 bg-gradient-to-br from-green-400 to-blue-500 rounded-2xl flex items-center justify-center mb-4">
+                    <i class="fas fa-utensils text-5xl text-white"></i>
+                </div>
+                <h3 class="font-bold text-xl mb-2">Small Meal</h3>
+                <p class="text-gray-500 text-sm mb-4">Burger + Fries + Drink</p>
+                <div class="flex items-center justify-between">
+                    <span class="text-2xl font-bold text-red-500">PKR 2100</span>
+                    <div class="flex items-center space-x-2">
+                        <button class="quantity-btn text-gray-500" onclick="changeQuantity(this, -1)">−</button>
+                        <span class="quantity mx-2 font-bold" data-price="2100">0</span>
+                        <button class="quantity-btn text-gray-500" onclick="changeQuantity(this, 1)">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pizza -->
+            <div class="food-card bg-white rounded-3xl p-6 shadow-lg-custom overflow-hidden" data-category="pizza">
+                <div class="w-full h-48 bg-gradient-to-br from-orange-500 to-red-500 rounded-2xl flex items-center justify-center mb-4">
+                    <i class="fas fa-pizza-slice text-5xl text-white"></i>
+                </div>
+                <h3 class="font-bold text-xl mb-2">Chicken Tikka Pizza (Medium)</h3>
+                <p class="text-gray-500 text-sm mb-4">Creamy tikka with cheese overload</p>
+                <div class="flex items-center justify-between">
+                    <span class="text-2xl font-bold text-red-500">PKR 750</span>
+                    <div class="flex items-center space-x-2">
+                        <button class="quantity-btn text-gray-500" onclick="changeQuantity(this, -1)">−</button>
+                        <span class="quantity mx-2 font-bold" data-price="750">0</span>
+                        <button class="quantity-btn text-gray-500" onclick="changeQuantity(this, 1)">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fries -->
+            <div class="food-card bg-white rounded-3xl p-6 shadow-lg-custom overflow-hidden" data-category="fries">
+                <div class="w-full h-48 bg-gradient-to-br from-yellow-400 to-orange-400 rounded-2xl flex items-center justify-center mb-4">
+                    <i class="fas fa-drumstick-bite text-5xl text-white"></i>
+                </div>
+                <h3 class="font-bold text-xl mb-2">Regular Fries</h3>
+                <p class="text-gray-500 text-sm mb-4">Crispy golden perfection</p>
+                <div class="flex items-center justify-between">
+                    <span class="text-2xl font-bold text-red-500">PKR 239</span>
+                    <div class="flex items-center space-x-2">
+                        <button class="quantity-btn text-gray-500" onclick="changeQuantity(this, -1)">−</button>
+                        <span class="quantity mx-2 font-bold" data-price="239">0</span>
+                        <button class="quantity-btn text-gray-500" onclick="changeQuantity(this, 1)">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Desserts -->
+            <div class="food-card bg-white rounded-3xl p-6 shadow-lg-custom overflow-hidden" data-category="desserts">
+                <div class="w-full h-48 bg-gradient-to-br from-purple-400 to-pink-500 rounded-2xl flex items-center justify-center mb-4">
+                    <i class="fas fa-ice-cream text-5xl text-white"></i>
+                </div>
+                <h3 class="font-bold text-xl mb-2">Brownie</h3>
+                <p class="text-gray-500 text-sm mb-4">Warm chocolate delight</p>
+                <div class="flex items-center justify-between">
+                    <span class="text-2xl font-bold text-red-500">PKR 900</span>
+                    <div class="flex items-center space-x-2">
+                        <button class="quantity-btn text-gray-500" onclick="changeQuantity(this, -1)">−</button>
+                        <span class="quantity mx-2 font-bold" data-price="900">0</span>
+                        <button class="quantity-btn text-gray-500" onclick="changeQuantity(this, 1)">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kids Meals -->
+            <div class="food-card bg-white rounded-3xl p-6 shadow-lg-custom overflow-hidden" data-category="kids">
+                <div class="w-full h-48 bg-gradient-to-br from-blue-400 to-indigo-500 rounded-2xl flex items-center justify-center mb-4">
+                    <i class="fas fa-child text-5xl text-white"></i>
+                </div>
+                <h3 class="font-bold text-xl mb-2">Kids Burger Meal</h3>
+                <p class="text-gray-500 text-sm mb-4">Perfect for little ones</p>
+                <div class="flex items-center justify-between">
+                    <span class="text-2xl font-bold text-red-500">PKR 850</span>
+                    <div class="flex items-center space-x-2">
+                        <button class="quantity-btn text-gray-500" onclick="changeQuantity(this, -1)">−</button>
+                        <span class="quantity mx-2 font-bold" data-price="850">0</span>
+                        <button class="quantity-btn text-gray-500" onclick="changeQuantity(this, 1)">+</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div id="cartSidebar" class="fixed right-0 top-0 h-full w-80 bg-white shadow-2xl z-50 cart-slide shadow-lg-custom">
+        <div class="p-6 border-b">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-2xl font-bold text-gray-800">Your Cart</h2>
+                <button onclick="toggleCart()" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+            </div>
+            <div id="cartItems" class="space-y-4 max-h-96 overflow-y-auto"></div>
+            <div class="mt-6 pt-6 border-t">
+                <div class="flex justify-between text-xl font-bold mb-6">
+                    <span>Total:</span>
+                    <span id="cartTotal" class="text-red-500">PKR 0</span>
+                </div>
+                <button onclick="showCheckout()" class="w-full bg-gradient-to-r from-red-500 to-red-600 text-white py-4 rounded-2xl font-bold text-lg shadow-xl hover:from-red-600 hover:to-red-700 transform hover:scale-[1.02] transition-all duration-200">
+                    Proceed to Checkout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div id="overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden" onclick="toggleCart()"></div>
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-8 w-full max-w-md shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold text-gray-800 mb-2">Checkout</h2>
+                <div class="bg-yellow-100 border border-yellow-300 text-yellow-800 px-4 py-2 rounded-xl inline-block">
+                    <i class="fas fa-info-circle mr-2"></i>
+                    👉 Demo Payment Section (No real transactions)
+                </div>
+            </div>
+            
+            <div id="checkoutItems" class="mb-8 space-y-3"></div>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Card Number</label>
+                    <input type="text" placeholder="1234 5678 9012 3456" maxlength="19" class="w-full p-4 border border-gray-300 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-transparent">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Expiry Date</label>
+                        <input type="text" placeholder="MM/YY" maxlength="5" class="w-full p-4 border border-gray-300 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-transparent">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">CVV</label>
+                        <input type="text" placeholder="123" maxlength="3" class="w-full p-4 border border-gray-300 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-transparent">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Name on Card</label>
+                    <input type="text" placeholder="John Doe" class="w-full p-4 border border-gray-300 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-transparent">
+                </div>
+            </div>
+            
+            <button onclick="showSuccess()" class="w-full mt-8 bg-gradient-to-r from-green-500 to-green-600 text-white py-4 rounded-2xl font-bold text-lg shadow-xl hover:from-green-600 hover:to-green-700 transform hover:scale-[1.02] transition-all duration-200">
+                Pay Now 💳
+            </button>
+            
+            <button onclick="hideCheckout()" class="w-full mt-3 text-gray-500 py-3 rounded-xl border border-gray-300 hover:bg-gray-50 transition-all duration-200">
+                Cancel
+            </button>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-12 text-center w-full max-w-lg shadow-2xl">
+            <div class="w-24 h-24 bg-green-100 rounded-3xl flex items-center justify-center mx-auto mb-8">
+                <i class="fas fa-check text-4xl text-green-500"></i>
+            </div>
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">✅ Order Placed Successfully!</h2>
+            <p class="text-lg text-gray-600 mb-8">This is a demo transaction for FRUTIFY.</p>
+            <button onclick="confirmWhatsApp()" class="w-full bg-gradient-to-r from-green-500 to-green-600 text-white py-4 rounded-2xl font-bold text-lg shadow-xl hover:from-green-600 hover:to-green-700 transform hover:scale-[1.02] transition-all duration-200">
+                <i class="fab fa-whatsapp mr-2"></i>Confirm Order on WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let cart = {};
+
+        function updateCartCount() {
+            const count = Object.values(cart).reduce((a, b) => a + b, 0);
+            document.getElementById('cartCount').textContent = count;
+            document.getElementById('cartTotal').textContent = `PKR ${calculateTotal()}`;
+        }
+
+        function changeQuantity(button, delta) {
+            const quantitySpan = button.parentElement.querySelector('.quantity');
+            const itemName = button.closest('.food-card').querySelector('h3').textContent;
+            const price = parseInt(quantitySpan.dataset.price);
+            
+            let qty = parseInt(quantitySpan.textContent);
+            qty = Math.max(0, qty + delta);
+            quantitySpan.textContent = qty;
+            
+            if (qty > 0) {
+                cart[itemName] = qty;
+            } else {
+                delete cart[itemName];
+            }
+            
+            updateCart();
+        }
+
+        function updateCart() {
+            updateCartCount();
+            renderCartItems();
+        }
+
+        function calculateTotal() {
+            return Object.entries(cart).reduce((total, [name, qty]) => {
+                const item = document.querySelector(`[data-name="${name.replace(/"/g, '\\"')}"]`);
+                const price = item ? parseInt(item.dataset.price) : 0;
+                return total + (price * qty);
+            }, 0);
+        }
+
+        function renderCartItems() {
+            const cartItems = document.getElementById('cartItems');
+            cartItems.innerHTML = '';
+            
+            Object.entries(cart).forEach(([name, qty]) => {
+                const item = document.querySelector(`h3[title="${name}"]`)?.closest('.food-card');
+                if (item) {
+                    const price = parseInt(item.querySelector('.quantity').dataset.price);
+                    const itemTotal = price * qty;
+                    
+                    cartItems.innerHTML += `
+                        <div class="flex justify-between items-center p-4 bg-gray-50 rounded-xl">
+                            <div>
+                                <h4 class="font-semibold">${name}</h4>
+                                <p class="text-sm text-gray-500">PKR ${price} x ${qty}</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="font-bold text-lg text-red-500">PKR ${itemTotal}</p>
+                                <div class="flex items-center space-x-2 mt-1">
+                                    <button class="quantity-btn text-gray-500" onclick="changeQuantityFromCart('${name}', -1)">−</button>
+                                    <span class="font-bold">${qty}</span>
+                                    <button class="quantity-btn text-gray-500" onclick="changeQuantityFromCart('${name}', 1)">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+            
+            if (Object.keys(cart).length === 0) {
+                cartItems.innerHTML = '<p class="text-center text-gray-500 py-8">Your cart is empty</p>';
+            }
+        }
+
+        function changeQuantityFromCart(name, delta) {
+            const item = Object.keys(cart).find(key => key === name);
+            if (item) {
+                cart[name] = Math.max(0, cart[name] + delta);
+                if (cart[name] === 0) delete cart[name];
+                updateCart();
+            }
+        }
+
+        function toggleCart() {
+            const sidebar = document.getElementById('cartSidebar');
+            const overlay = document.getElementById('overlay');
+            sidebar.classList.toggle('active');
+            overlay.classList.toggle('hidden');
+        }
+
+        function showCheckout() {
+            if (Object.keys(cart).length === 0) return;
+            toggleCart();
+            document.getElementById('checkoutModal').classList.remove('hidden');
+            renderCheckoutItems();
+        }
+
+        function hideCheckout() {
+            document.getElementById('checkoutModal').classList.add('hidden');
+        }
+
+        function renderCheckoutItems() {
+            const checkoutItems = document.getElementById('checkoutItems');
+            checkoutItems.innerHTML = '';
+            
+            Object.entries(cart).forEach(([name, qty]) => {
+                const item = document.querySelector(`h3[title="${name}"]`)?.closest('.food-card');
+                if (item) {
+                    const price = parseInt(item.querySelector('.quantity').dataset.price);
+                    const itemTotal = price * qty;
+                    
+                    checkoutItems.innerHTML += `
+                        <div class="flex justify-between py-2">
+                            <span>${name} x${qty}</span>
+                            <span>PKR ${itemTotal}</span>
+                        </div>
+                    `;
+                }
+            });
+            checkoutItems.innerHTML += `<hr class="my-4"><div class="flex justify-between text-xl font-bold"><span>Total:</span><span>PKR ${calculateTotal()}</span></div>`;
+        }
+
+        function showSuccess() {
+            hideCheckout();
+            document.getElementById('successModal').classList.remove('hidden');
+        }
+
+        function confirmWhatsApp() {
+            const orderSummary = Object.entries(cart).map(([name, qty]) => `${name} x${qty}`).join('\n');
+            const total = calculateTotal();
+            const message = `I want to order from FRUTIFY:\n\nItems:\n${orderSummary}\n\nTotal: PKR ${total}\n\nName: ___\nAddress: ___`;
+            const whatsappUrl = `https://wa.me/923001234567?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+            clearCart();
+        }
+
+        function clearCart() {
+            cart = {};
+            updateCart();
+            document.querySelectorAll('.quantity').forEach(q => q.textContent = '0');
+        }
+
+        // Category filter
+        document.querySelectorAll('.category-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active', 'bg-red-500', 'text-white'));
+                btn.classList.add('active', 'bg-red-500', 'text-white');
+                
+                const category = btn.dataset.category;
+                document.querySelectorAll('.food-card').forEach(card => {
+                    if (category === 'all' || card.dataset.category === category) {
+                        card.style.display = 'block';
+                        card.style.animation = 'fadeInUp 0.5s ease';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Search functionality
+        const searchInput = document.querySelector('input[placeholder*="Search"]');
+        if (searchInput) {
+            searchInput.addEventListener('input', (e) => {
+                const query = e.target.value.toLowerCase();
+                document.querySelectorAll('.food-card').forEach(card => {
+                    const title = card.querySelector('h3').textContent.toLowerCase();
+                    card.style.display = title.includes(query) ? 'block' : 'none';
+                });
+            });
+        }
+
+        // Add data attributes to items
+        document.querySelectorAll('.food-card h3').forEach(h3 => {
+            h3.setAttribute('title', h3.textContent);
+        });
+
+        // Card number formatting
+        document.addEventListener('input', (e) => {
+            if (e.target.placeholder === '1234 5678 9012 3456') {
+                e.target.value = e.target.value.replace(/\s/g, '').replace(/(.{4})/g, '$1 ').trim().substring(0, 19);
+            }
+        });
+
+        // Mobile search toggle
+        document.addEventListener('click', (e) => {
+            if (e.target.matches('.fa-search')) {
+                const input = e.target.parentElement.querySelector('input');
+                input.classList.toggle('hidden');
+            }
+        });
+    </script>
+
+    <style>
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+        @media (max-width: 768px) {
+            .w-80 { width: 100%; }
+            #categoryNav { justify-content: flex-start; }
+        }
+    </style>
+</body>
+</html>
